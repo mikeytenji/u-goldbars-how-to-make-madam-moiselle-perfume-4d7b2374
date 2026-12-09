@@ -22,6 +22,9 @@ for (const ch of chars) {
 if (RECIPE.trim().length === 0) {
   throw new Error("Recipe must not be only whitespace.");
 }
+if (RECIPE !== RECIPE.trim()) {
+  throw new Error("Recipe must not have leading or trailing whitespace.");
+}
 
 mkdirSync(outDir, { recursive: true });
 const target = join(outDir, "entry.txt");
